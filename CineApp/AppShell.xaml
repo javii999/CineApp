@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="CineApp.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vistas="clr-namespace:CineApp.Vistas"
+    Shell.FlyoutBehavior="Disabled"
+    Title="CineApp">
+
+    <TabBar>
+
+        <ShellContent Title="Principal" 
+                      ContentTemplate="{DataTemplate vistas:Principal}"
+                      Route="Principal"/>
+
+        <ShellContent Title="Alta" 
+                      ContentTemplate="{DataTemplate vistas:Alta}"
+                      Route="Alta"/>
+
+        <ShellContent Title="Consulta" 
+                      ContentTemplate="{DataTemplate vistas:Consulta}"
+                      Route="Consulta"/>
+
+    </TabBar>
+</Shell>

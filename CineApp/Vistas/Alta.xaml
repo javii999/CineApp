@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vms="clr-namespace:CineApp.VistaModelos"
+             x:Class="CineApp.Vistas.Alta"
+             Title="Alta"
+             BackgroundColor="#1E1E1E"
+             x:DataType="vms:PeliculasVistaModelo">
+
+    <Grid>
+        <Image Source="cine.jpg" Aspect="AspectFill" Opacity="0.98" />
+        <BoxView BackgroundColor="Transparent" />
+
+        <ScrollView>
+            <VerticalStackLayout Padding="30" Spacing="16">
+                <Label Text="Añadir Película"
+                       FontSize="28"
+                       FontAttributes="Bold"
+                       TextColor="YellowGreen"
+                       HorizontalOptions="Center" />
+
+                <Entry Placeholder="Título"
+                       Text="{Binding PeliculaActual.Titulo}"
+                       PlaceholderColor="Gray"
+                       TextColor="White"
+                       BackgroundColor="#333333"
+                       Margin="0,4" />
+
+                <Entry Placeholder="Director"
+                       Text="{Binding PeliculaActual.Director}"
+                       PlaceholderColor="Gray"
+                       TextColor="White"
+                       BackgroundColor="#333333"
+                       Margin="0,4" />
+
+                <Entry Placeholder="Productora"
+                       Text="{Binding PeliculaActual.Productora}"
+                       PlaceholderColor="Gray"
+                       TextColor="White"
+                       BackgroundColor="#333333"
+                       Margin="0,4" />
+
+                <Frame HeightRequest="200" BackgroundColor="#444444" Padding="4" CornerRadius="6">
+                    <Image Source="{Binding PeliculaActual.ImagenRuta}" Aspect="AspectFit" />
+                </Frame>
+
+                <HorizontalStackLayout Spacing="12" HorizontalOptions="Center">
+                    <Button Text="Guardar"
+                            Command="{Binding GuardarCommand}"
+                            BackgroundColor="DarkOliveGreen"
+                            TextColor="White"
+                            WidthRequest="110" />
+
+                    <Button Text="Limpiar"
+                            Command="{Binding LimpiarCommand}"
+                            BackgroundColor="#444444"
+                            TextColor="White"
+                            WidthRequest="110" />
+
+                    <Button Text="Seleccionar Imagen"
+                            Command="{Binding SeleccionarImagenCommand}"
+                            BackgroundColor="#444444"
+                            TextColor="White"
+                            WidthRequest="160" />
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>
+

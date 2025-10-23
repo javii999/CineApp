@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vms="clr-namespace:CineApp.VistaModelos"
+             xmlns:modelos="clr-namespace:CineApp.Modelos" 
+             x:Class="CineApp.Vistas.Consulta"
+             Title="Consulta"
+             x:DataType="vms:PeliculasVistaModelo">
+
+    <Grid>
+
+        <Image Source="cine.jpg" 
+               Aspect="AspectFill" 
+               Opacity="0.98" 
+               VerticalOptions="FillAndExpand" 
+               HorizontalOptions="FillAndExpand"/>
+
+        <Grid RowDefinitions="Auto, *" RowSpacing="20" Padding="20">
+
+            <Label Grid.Row="0" Text="Consultar Películas" FontSize="30" FontAttributes="Bold" HorizontalOptions="Center" TextColor="YellowGreen"/>
+
+            <VerticalStackLayout Grid.Row="1" Spacing="20">
+
+                <HorizontalStackLayout Spacing="20">
+                    <Label Text="Tipo de consulta:" VerticalOptions="Center" TextColor="White"/>
+
+                    <RadioButton Content="Por Director" 
+                                 IsChecked="{Binding ConsultaPorDirector}" 
+                                 GroupName="ConsultaTipo" 
+                                 TextColor="White" />
+
+                    <RadioButton Content="Por Productora" 
+                                 IsChecked="{Binding ConsultaPorProductora}" 
+                                 GroupName="ConsultaTipo" 
+                                 TextColor="White" />
+                </HorizontalStackLayout>
+
+                <Grid RowDefinitions="Auto, *"
+                      ColumnDefinitions="*, *, 150"
+                      ColumnSpacing="15"
+                      VerticalOptions="FillAndExpand">
+
+                    <BoxView Grid.Row="0" Grid.ColumnSpan="3" Color="#222222" Opacity="0.8" ZIndex="-1"/>
+
+                    <Label Grid.Row="0" Grid.Column="0" Text="{Binding TextoFiltro}" FontAttributes="Bold" TextColor="White"/>
+
+                    <Label Grid.Row="0" Grid.Column="1" Text="Títulos" FontAttributes="Bold" TextColor="White"/>
+
+                    <Label Grid.Row="0" Grid.Column="2" Text="Carátula" FontAttributes="Bold" TextColor="White"/>
+
+                    <CollectionView Grid.Row="1" Grid.Column="0"
+                                        ItemsSource="{Binding ListaFiltroUnica}"
+                                        SelectionMode="Single"
+                                        SelectedItem="{Binding FiltroSeleccionado}"
+                                        VerticalOptions="FillAndExpand" 
+                                        BackgroundColor="#1C1C1C" Opacity="0.8">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <Label Text="{Binding .}" 
+                                       HorizontalOptions="Fill" 
+                                       Padding="10, 8" 
+                                       TextColor="White" />
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                    <CollectionView Grid.Row="1" Grid.Column="1"
+                                        ItemsSource="{Binding PeliculasFiltradas}"
+                                        SelectionMode="Single"
+                                        SelectedItem="{Binding PeliculaSeleccionada}"
+                                        VerticalOptions="FillAndExpand" 
+                                        BackgroundColor="#1C1C1C" Opacity="0.8">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="modelos:Pelicula">
+                                <Label Text="{Binding Titulo}" 
+                                       HorizontalOptions="Fill" 
+                                       Padding="10, 8" 
+                                       TextColor="White"
+                                       BackgroundColor="Transparent"/>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                    <BoxView Grid.Row="1" Grid.Column="2" Color="#1C1C1C" Opacity="0.8"/>
+                    <Image Grid.Row="1" Grid.Column="2"
+                           Source="{Binding PeliculaSeleccionada.ImagenRuta}"
+                           Aspect="AspectFit"
+                           VerticalOptions="FillAndExpand"
+                           Margin="0" />
+
+                </Grid>
+            </VerticalStackLayout>
+        </Grid>
+    </Grid>
+</ContentPage>

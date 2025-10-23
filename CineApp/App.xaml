@@ -1,0 +1,15 @@
+﻿<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CineApp.App">
+    <Application.Resources>
+
+        <Style TargetType="Label">
+            <Setter Property="TextColor" Value="#000000" />
+        </Style>
+
+        <Style TargetType="ContentPage">
+            <Setter Property="BackgroundColor" Value="White" />
+        </Style>
+
+    </Application.Resources>
+</Application>
